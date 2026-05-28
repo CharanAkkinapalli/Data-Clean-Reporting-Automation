@@ -1,0 +1,98 @@
+# -----------------------------------
+# Import Libraries
+# -----------------------------------
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# -----------------------------------
+# Load Dataset
+# -----------------------------------
+df = pd.read_csv('data/raw_data.csv')
+
+print("Original Dataset:")
+print(df)
+
+# -----------------------------------
+# Dataset Information
+# -----------------------------------
+print("\nDataset Info:")
+print(df.info())
+
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# -----------------------------------
+# Handle Missing Values
+# -----------------------------------
+
+# Fill missing Age with mean
+df['Age'].fillna(df['Age'].mean(), inplace=True)
+
+# Fill missing Salary with median
+df['Salary'].fillna(df['Salary'].median(), inplace=True)
+
+# Fill missing Department with mode
+df['Department'].fillna(df['Department'].mode()[0], inplace=True)
+
+# -----------------------------------
+# Remove Duplicate Rows
+# -----------------------------------
+df.drop_duplicates(inplace=True)
+
+# -----------------------------------
+# Standardize Text Data
+# -----------------------------------
+df['Department'] = df['Department'].str.title()
+
+# -----------------------------------
+# Save Cleaned Dataset
+# -----------------------------------
+df.to_csv('cleaned_data.csv', index=False)
+
+print("\nCleaned Dataset:")
+print(df)
+
+# -----------------------------------
+# Automated Reporting
+# -----------------------------------
+
+report = df.describe(include='all')
+
+print("\nSummary Report:")
+print(report)
+
+# Save report to CSV
+report.to_csv('reports/data_summary_report.csv')
+
+# -----------------------------------
+# Visualization
+# -----------------------------------
+
+# Salary Distribution
+plt.figure(figsize=(8,5))
+
+sns.histplot(df['Salary'], kde=True)
+
+plt.title('Salary Distribution')
+plt.xlabel('Salary')
+plt.ylabel('Frequency')
+
+plt.grid(True)
+
+plt.savefig('reports/salary_distribution.png')
+
+# -----------------------------------
+# Department Count Visualization
+# -----------------------------------
+
+plt.figure(figsize=(8,5))
+
+sns.countplot(x='Department', data=df)
+
+plt.title('Department Distribution')
+
+plt.savefig('reports/department_distribution.png')
+
+print("\nAutomation Completed Successfully!")
